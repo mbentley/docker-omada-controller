@@ -686,6 +686,9 @@ In order to run v6 Omada Controller using the images I publish, you will need to
 > [!TIP]
 > **Proxmox users**: if your host's CPU supports AVX, you may need to select a new virtual CPU model that exposes the instruction set to the underlying VM. Please see [this post](https://forum.proxmox.com/threads/cpu-with-avx-support.146138/post-716615) on the Proxmox forum.
 
+> [!TIP]
+> **Raspberry Pi 4 users**: the Pi 4's Cortex-A72 is armv8.0-a. [`ghcr.io/bassdr/mongodb-rpi4`](https://github.com/bassdr/mongodb-rpi4) is a community-maintained MongoDB 8.0 image built for it, which can take the place of `mongo:8` in the [external MongoDB](./external_mongodb) examples. It ships the legacy `mongo` shell instead of `mongosh`, so change the healthcheck to `["CMD", "mongo", "--quiet", "--norc", "--eval", "db.adminCommand('ping').ok"]`. It has been used to run the 6.3 controller on a Pi 4, including restoring a 5.15 backup.
+
 #### Clean Installs
 
 For a clean install where you do not have proper CPU support, you can run MongoDB externally. See the [external MongoDB fresh install section](./external_mongodb#mongodb--omada-controller-fresh-install) for instructions on how to do so.
