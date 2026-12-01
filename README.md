@@ -528,11 +528,11 @@ While MongoDB is fairly robust, the persistent data can become corrupt if a clea
 > [!WARNING]
 > **Deprecation and Removal Notice** - armv7l images will no longer be available starting with the v5.15.20 and later versions. See [this issue](https://github.com/mbentley/docker-omada-controller/issues/542) describing the change. The last version that will be available for `armv7l` is `5.15.8.2`.
 >
-> Do not run the Omada Controller on your `armv7l`/`armhf` (32 bit arm) based operating system! If you're running as Raspberry Pi 3, 4, Pi Zero 2W, you should [run a 64 bit operating system](https://www.raspberrypi.com/news/raspberry-pi-os-64-bit/) so you can use the `arm64` image which is supported. At any time, TP-Link can break compatibility with 32 bit arm and there will be no upgrade path forward! You have been warned!
+> Do not run the Omada Controller on your `armv7l`/`armhf` (32 bit arm) based operating system! If you're running a Raspberry Pi 3, 4, or Pi Zero 2W, you should [run a 64 bit operating system](https://www.raspberrypi.com/news/raspberry-pi-os-64-bit/) so you can use the `arm64` image which is supported. Note that these boards do not support armv8.2-a so running v6 of the controller requires running MongoDB externally; see [Your system does not support AVX or armv8.2-a](#your-system-does-not-support-avx-or-armv82-a). At any time, TP-Link can break compatibility with 32 bit arm and there will be no upgrade path forward! You have been warned!
 
 ##### Unsupported Base Image for `armv7l`
 
-All `armv7l` images are based on Ubuntu 16.04 due to the lack of packaging for MongoDB in newer Ubuntu releases. Ubuntu 16.04 is end of general support so security patches aren't regularly being released. I would highly recommend not using the `armv7l` images unless you have no other alternative and accept the security risk. If you are running a Raspberry Pi, I might suggest looking into running an `arm64` based operating system if your system supports it (the [Raspberry Pi 3 and above do](https://www.raspberrypi.com/news/raspberry-pi-os-64-bit/))
+All `armv7l` images are based on Ubuntu 16.04 due to the lack of packaging for MongoDB in newer Ubuntu releases. Ubuntu 16.04 is end of general support so security patches aren't regularly being released. I would highly recommend not using the `armv7l` images unless you have no other alternative and accept the security risk. If you are running a Raspberry Pi, I might suggest looking into running an `arm64` based operating system if your system supports it (the [Raspberry Pi 3 and above do](https://www.raspberrypi.com/news/raspberry-pi-os-64-bit/)). Only the Raspberry Pi 5 can run the v6 controller image as-is; older models require running MongoDB externally (see [Your system does not support AVX or armv8.2-a](#your-system-does-not-support-avx-or-armv82-a)).
 
 ##### Unsupported MongoDB
 
@@ -687,7 +687,9 @@ In order to run v6 Omada Controller using the images I publish, you will need to
 > **Proxmox users**: if your host's CPU supports AVX, you may need to select a new virtual CPU model that exposes the instruction set to the underlying VM. Please see [this post](https://forum.proxmox.com/threads/cpu-with-avx-support.146138/post-716615) on the Proxmox forum.
 
 > [!TIP]
-> **Raspberry Pi 4 users**: the Pi 4's Cortex-A72 is armv8.0-a. [`ghcr.io/bassdr/mongodb-rpi4`](https://github.com/bassdr/mongodb-rpi4) is a community-maintained MongoDB 8.0 image built for it, which can take the place of `mongo:8` in the [external MongoDB](./external_mongodb) examples. It ships the legacy `mongo` shell instead of `mongosh`, so change the healthcheck to `["CMD", "mongo", "--quiet", "--norc", "--eval", "db.adminCommand('ping').ok"]`. It has been used to run the 6.3 controller on a Pi 4, including restoring a 5.15 backup.
+> **Raspberry Pi users**: the Raspberry Pi 5 (Cortex-A76) supports armv8.2-a and can run the v6 controller image as-is. The Raspberry Pi 3, 4, and Pi Zero 2W are armv8.0-a and require running MongoDB externally.
+>
+> **Raspberry Pi 4 users**: [`ghcr.io/bassdr/mongodb-rpi4`](https://github.com/bassdr/mongodb-rpi4) is a community-maintained MongoDB 8.0 image built for the Pi 4's Cortex-A72, which can take the place of `mongo:8` in the [external MongoDB fresh install compose files](./external_mongodb). It ships the legacy `mongo` shell instead of `mongosh`, so change the healthcheck to `["CMD", "mongo", "--quiet", "--norc", "--eval", "db.adminCommand('ping').ok"]`. It has been used to run the 6.3 controller on a Pi 4, including restoring a 5.15 backup. If you are coming from a v5 controller, take a backup from the v5 controller and restore it to a fresh install; the [Migration from All in One](./external_mongodb#migration-from-all-in-one) instructions reuse your existing MongoDB 3.6 data and are not compatible with this image.
 
 #### Clean Installs
 
