@@ -83,6 +83,8 @@ config:
     rtty: 29816
     # Port used for device monitoring (New in Omada 6)
     deviceMonitor: 29817
+    # Port used for raduis authentication
+    radiusAuthenticaton: 1812
 
   # Forces the controller to re-read port configuration from omada.properties on startup.
   # Useful when management ports have been changed via the web UI and need to be overridden.

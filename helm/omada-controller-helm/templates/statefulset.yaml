@@ -197,6 +197,9 @@ spec:
             - name: device-monitor
               containerPort: {{ .Values.config.ports.deviceMonitor}}
               protocol: TCP
+            - name: radius-authentication
+              containerPort: {{ .Values.config.ports.radiusAuthenticaton }}
+              protocol: UDP
           {{- with .Values.livenessProbe }}
           livenessProbe:
             {{- toYaml . | nindent 12 }}

@@ -71,5 +71,8 @@ spec:
   - name: device-monitor
     port: {{ .Values.config.ports.deviceMonitor }}
     targetPort: device-monitor
+  - name: radius-authentication
+    port: {{ .Values.config.ports.radiusAuthenticaton }}
+    targetPort: radius-authentication
   selector:
     {{- include "omada-controller.selectorLabels" . | nindent 4 }}
