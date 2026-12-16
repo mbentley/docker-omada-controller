@@ -89,8 +89,8 @@ config:
   webConfigOverride: false
 
   # Built-in RADIUS server. Disabled by default as most deployments do not use it.
-  # When enabled, exposes the RADIUS authentication and accounting port (UDP) on the Service and container.
-  # NOTE: This does NOT configure the controller; authPort and acctPort must match the port set for the
+  # When enabled, exposes the RADIUS authentication and accounting ports (UDP) on the Service and container.
+  # NOTE: This does NOT configure the controller; authPort and acctPort must match the ports set for the
   # built-in RADIUS server in the controller web UI. Use caution with service.type=LoadBalancer
   # as this may expose RADIUS outside of your network.
   radius:

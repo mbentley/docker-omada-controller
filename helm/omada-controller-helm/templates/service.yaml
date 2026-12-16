@@ -71,7 +71,7 @@ spec:
   - name: device-monitor
     port: {{ .Values.config.ports.deviceMonitor }}
     targetPort: device-monitor
-{{- if .Values.config.radius.enabled -}}
+  {{- if .Values.config.radius.enabled }}
   - name: radius-auth
     port: {{ .Values.config.radius.authPort }}
     targetPort: radius-auth
@@ -80,6 +80,6 @@ spec:
     port: {{ .Values.config.radius.acctPort }}
     targetPort: radius-acct
     protocol: UDP
-{{- end }}
+  {{- end }}
   selector:
     {{- include "omada-controller.selectorLabels" . | nindent 4 }}
