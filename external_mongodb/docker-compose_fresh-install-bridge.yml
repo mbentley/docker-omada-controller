@@ -37,6 +37,8 @@ services:
       - omada-init-scripts:/init
 
   mongodb:
+    # if your CPU does not support AVX (amd64) or armv8.2-a (arm64), use mongo:4.4 (amd64) or mongo:4.4.18 (arm64) and change the
+    #   healthcheck to use `mongo` instead of `mongosh`. See https://github.com/mbentley/docker-omada-controller#running-an-external-mongodb-3x
     image: mongo:8
     container_name: mongodb
     stop_grace_period: 60s

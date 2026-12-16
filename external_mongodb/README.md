@@ -73,7 +73,8 @@ This expects that you are in this project's root where the `Dockerfile` is.  Upd
 
 1. Start MongoDB
 
-    * As of late 2025, TP-Links supports MongoDB 3-8 for the controller. Update the MongoDB image version tag as you wish.
+    * Starting with 6.4, the controller supports MongoDB 4.0 to 8.0 (6.3 and older also supported MongoDB 3.x). Update the MongoDB image version tag as you wish.
+    * If your CPU does not support AVX (amd64) or armv8.2-a (arm64), use `mongo:4.4` (amd64) or `mongo:4.4.18` (arm64) instead of `mongo:8`. See [Running an External MongoDB 3.x](../#running-an-external-mongodb-3x) for details.
     * If you are not using bridge mode, you can omit the network to just have MongoDB exposed as you need. Password authentication is still in use to secure MongoDB in that case.
     * The `omada` user in MongoDB will have the following credentials: user: `omada` & pwd: `0m4d4`.  This is defined in the `omada.js` file that it used to initialize the databases and you can modify if as you wish.
 
@@ -89,7 +90,7 @@ This expects that you are in this project's root where the `Dockerfile` is.  Upd
       --mount type=volume,source=omada-mongo-config,destination=/data/configdb \
       --mount type=volume,source=omada-mongo-data,destination=/data/db \
       --mount type=bind,source="${PWD}/external_mongodb",destination=/docker-entrypoint-initdb.d \
-      mongo:4
+      mongo:8
     ```
 
 1. Start the Omada Controller
@@ -124,6 +125,12 @@ There is an example compose file for a fresh install using an external MongoDB a
 
 ## Migration from All in One
 
+> [!WARNING]
+> These steps keep your existing MongoDB 3.6 data from a v5 controller on an external `mongo:3` container, which means **6.3 is the newest controller version you can run** (6.4 requires MongoDB 4.0 or newer). Do **NOT** use the `6` tag with this setup as it now points to 6.4. See [Running an External MongoDB 3.x](../#running-an-external-mongodb-3x) for your options to move to 6.4.
+
+> [!TIP]
+> If you are already running a v6 all in one controller, your data is already on MongoDB 8.0 so you can use `mongo:8` (instead of `mongo:3`) along with the latest controller tag in the steps below.
+
 While I have these steps for a migration, it _may_ be easier for you to take a backup from the Omada Controller and then do a restore of the config to a new controller install with an external MongoDB but this should be a quick process.
 
 In this example, we will:
@@ -132,7 +139,7 @@ In this example, we will:
 * Start an external MongoDB v3, attached to the existing persistent data
 * Start a new v5 controller, instructing it how to connect to the external MongoDB
 
-Upgrading MongoDB from v3 to v4 is currently out of scope of these steps. To minimize the moving pieces, you should **NOT** attempt to upgrade from v5 to v6 during this process. Once you move to an external v5, you can upgrade your controller to v6 as staying on v5 will give you a much easier rollback in case of issues moving to an external MongoDB.
+Upgrading MongoDB from v3 to v4 is currently out of scope of these steps. To minimize the moving pieces, you should **NOT** attempt to upgrade from v5 to v6 during this process. Once you move to an external v5, you can upgrade your controller to v6 (using the `6.3` tag) as staying on v5 will give you a much easier rollback in case of issues moving to an external MongoDB.
 
 Here is an example of how one would have ran a standard all in one container (mongodb + controller). **YOU DO NOT NEED TO RUN THIS** - this is just the example to show how we would change the run options to move to the separate containers.
 
@@ -218,7 +225,7 @@ You should now have a working controller - check the logs and watch for proper s
 
 If you're using `--network host` and you want to use the existing data without having to start from scratch, you can just have MongoDB listen on `localhost`. By default, the MongoDB server created by the controller does not have credentials so at least listening on localhost is better than having it accessible on your network without auth. If you are concerned about this, take a backup, set up a fresh install as documented above and restore your data.
 
-These instructions start from the point where you have an existing controller and it's stopped. In this example, it's using the v6 beta which is already using MongoDB 8.0.
+These instructions start from the point where you have an existing v5 controller and it's stopped. Just like the bridge network example, this uses `mongo:3` to reuse your existing MongoDB 3.6 data.
 
 1. [Take a backup!](../#controller-backups)
 
@@ -241,7 +248,7 @@ These instructions start from the point where you have an existing controller an
       --network host \
       -u 508:508 \
       --mount type=volume,source=omada-data,destination=/data/db \
-      mongo:8 --dbpath /data/db/db --bind_ip 127.0.0.1
+      mongo:3 --dbpath /data/db/db --bind_ip 127.0.0.1
     ```
 
 1. Start the controller
@@ -266,7 +273,7 @@ You should now have a working controller - check the logs and watch for proper s
 
 ### Migration Examples using Compose
 
-There are example compose files for migrations to an external MongoDB at [docker-compose_migration-host.yml](./docker-compose_migration-host.yml) and [docker-compose_migration-bridge.yml](./docker-compose_migration-bridge.yml) for host and bridge networking, respectively.
+There are example compose files for migrations to an external MongoDB at [docker-compose_migration-host.yml](./docker-compose_migration-host.yml) and [docker-compose_migration-bridge.yml](./docker-compose_migration-bridge.yml) for host and bridge networking, respectively. These use `mongo:3` and are pinned to the `6.3` controller tag for the reasons described in the warning [above](#migration-from-all-in-one).
 
 ## Kubernetes Deployment Guide
 

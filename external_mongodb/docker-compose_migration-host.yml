@@ -1,3 +1,6 @@
+# migration from an all in one v5 controller to an external MongoDB, reusing the existing MongoDB 3.6 data
+# WARNING: 6.3 is the last controller version that works with MongoDB 3.x; do NOT change the controller tag to `6`
+#   (which points to 6.4+). See https://github.com/mbentley/docker-omada-controller#running-an-external-mongodb-3x
 services:
   mongodb:
     image: mongo:3
@@ -19,7 +22,7 @@ services:
       - /data/configdb
 
   omada-controller:
-    image: mbentley/omada-controller:6
+    image: mbentley/omada-controller:6.3
     container_name: omada-controller
     stop_grace_period: 60s
     depends_on:

@@ -14,6 +14,7 @@ The Helm chart releases do not correspond to the controller version so below is 
 
 | Controller Version | Chart Version | Change Notes |
 | ------------------ | ------------- | :------------ |
+| `6.4.0.53`         | `1.9.0`       | Update to version 6.4.0.53; **breaking**: requires upgrading from 6.3 and an external MongoDB 4.0 or newer - see [6.4 - Upgrade Requirements](https://github.com/mbentley/docker-omada-controller#64---upgrade-requirements) |
 | `6.3.0.112`        | `1.8.0`       | Add optional `config.radius` to expose the built-in RADIUS server's authentication and accounting ports (UDP, disabled by default) |
 | `6.3.0.112`        | `1.7.1`       | Update to version 6.3.0.112 |
 | `6.3.0.111`        | `1.7.0`       | Add ability to customize pod- and container-level `securityContext`; user values are merged over the `config.rootless` defaults |
@@ -246,6 +247,9 @@ ingress:
 
 ### Installation with External MongoDB
 
+> [!IMPORTANT]
+> Omada Controller 6.4 (chart `1.9.0` and newer) requires MongoDB 4.0 or newer; MongoDB 3.x is no longer supported. If your external MongoDB is still on 3.x, upgrade it before upgrading the chart or stay on chart `1.8.0` (6.3). See [6.4 - Upgrade Requirements](https://github.com/mbentley/docker-omada-controller#64---upgrade-requirements) for details.
+
 ```yaml
 config:
   externalMongoDBUrl: "mongodb://user:password@mongodb.example.com:27017/omada"
@@ -339,8 +343,8 @@ persistence:
 
 The Omada Controller requires several ports to be accessible for proper operation:
 
-- **8043/TCP** - HTTPS management portal and Device Firmware Upgrades (primary interface)
-- **8044/TCP** - HTTPS firmware upgrades for ES series devices (Omada 6.3+)
+- **8043/TCP** - HTTPS management portal (primary interface); also device firmware upgrades before Omada 6.4
+- **8044/TCP** - HTTPS device firmware upgrades (Omada 6.4+; ES series devices only in 6.3)
 - **8088/TCP** - HTTP management portal
 - **8843/TCP** - HTTPS captive portal
 - **27001/UDP** - Omada app discovery
