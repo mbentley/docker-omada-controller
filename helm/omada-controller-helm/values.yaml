@@ -88,6 +88,16 @@ config:
   # Useful when management ports have been changed via the web UI and need to be overridden.
   webConfigOverride: false
 
+  # Built-in RADIUS server. Disabled by default as most deployments do not use it.
+  # When enabled, exposes the RADIUS authentication and accounting ports (UDP) on the Service and container.
+  # NOTE: This does NOT configure the controller; authPort and acctPort must match the ports set for the
+  # built-in RADIUS server in the controller web UI. Use caution with service.type=LoadBalancer
+  # as this may expose RADIUS outside of your network.
+  radius:
+    enabled: false
+    authPort: 1812
+    acctPort: 1813
+
   # Configures the Omada Controller to run in rootless mode. When this is enabled, the pod
   # and container security contexts are set to non-root user IDs.
   rootless: true
