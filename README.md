@@ -71,6 +71,7 @@ For instructions on running a legacy v3 or v4 controller, see the [README for v3
     * [Your system does not support AVX or armv8.2-a](#your-system-does-not-support-avx-or-armv82-a)
         * [Clean Installs](#clean-installs)
         * [Upgrades](#upgrades)
+        * [Running an External MongoDB 3.x](#running-an-external-mongodb-3x)
 
 ## Getting Help & Reporting Issues
 
@@ -88,7 +89,7 @@ If you don't know much about Docker or want to just get started as easily as pos
     * If this script indicates that your CPU is not supported, check out the [KNOWN ISSUES section on this for clean installs](#clean-installs) for how you can proceed with the v6 controller image.
 1. **Picking an image tag**
     * `major` version tagged - For people who want to set it and forget it (i.e. - if you are used to just using `latest`), there is also the major tag version (i.e. - `5`, `6`, etc) which should be mostly safe from non-breaking changes.
-    * `major.minor` version tagged - Most people will want to use a major.minor tag version (i.e. - `6.3`) as this is the safest option and can almost certainly be considered to be non-breaking when a new version of the image is available.
+    * `major.minor` version tagged - Most people will want to use a major.minor tag version (i.e. - `6.4`) as this is the safest option and can almost certainly be considered to be non-breaking when a new version of the image is available.
     * **USING THE `latest` TAG IS A BAD IDEA - DO NOT DO IT!** Using `latest` with software like this is not a good idea because you may upgrade to a version that your devices do not support and TP-Link can put in breaking changes at any time! Instead, use one of the two tag types above.
     * ~~If you need to create PDF reports from the controller, there are [tags with Chromium](#tags-with-chromium) as that is required to generate them. Those images are much larger and only available for `amd64` so only use them if you really need that functionality.~~ Reports are now CSV and XLSX so they do not require Chromium.
 1. **Picking your networking mode**
@@ -103,11 +104,11 @@ If you don't know much about Docker or want to just get started as easily as pos
     * There are several ways to run your controller container:
         * [docker run...](#example-usage)
             * Examples for both host (_preferred_) and bridge network modes
-            * Uses the latest major.minor (i.e. - `6.3`) tag
+            * Uses the latest major.minor (i.e. - `6.4`) tag
             * Only requires Docker to be set up
         * [docker compose](#using-docker-compose)
             * Examples for both host (_preferred_) and bridge network modes
-            * Uses the latest major.minor (i.e. - `6.3`) tag
+            * Uses the latest major.minor (i.e. - `6.4`) tag
             * Requires Docker and [Docker Compose](https://docs.docker.com/compose/) to be set up
         * [k8s](#using-k8s)
             * Deployment is k8s is an advanced topic; only use this if you know what you are doing and can support yourself.
@@ -150,7 +151,7 @@ If you tried to run the v6 controller without doing the upgrade, see [HELP! My C
 For every version at any given point in time, there are many different tags: `major`, `major.minor`, and a full `major.minor.patch.build` tag. For guidance on what image tag you should use, check out the _Picking an image tag_ section of the [quickstart guide](#quickstart-guide) above but the gist of it is that most people will want to use either a `major` or `major.minor` version tag.
 
 > [!NOTE]
-> **Supported versions** - images are built and kept up to date for the two most recent GA `major.minor` releases (currently `6.3` and `6.2`) plus the current beta. When a new `major.minor` release goes GA, the oldest supported release moves to [Archived Tags](#archived-tags) and is no longer built. Around a major version change, an older release may be kept up to date for longer to give people more time to upgrade.
+> **Supported versions** - images are built and kept up to date for the two most recent GA `major.minor` releases (currently `6.4` and `6.3`) plus the current beta. When a new `major.minor` release goes GA, the oldest supported release moves to [Archived Tags](#archived-tags) and is no longer built. The exceptions are a release that is a required step in the upgrade path to a supported release (i.e. - `6.3` must be run before upgrading to `6.4`), which stays supported for as long as it is required, and around a major version change, when an older release may be kept up to date for longer to give people more time to upgrade.
 
 > [!IMPORTANT]
 > The `latest` tag still points to the latest v5 version of the software even thought v6 is available. This will not change in the future as I am deprecating the use of the `latest` tag due to the inability for me to perform a migration for v5 to v6 without manual user intervention and not wanting to break anyone's controller who is using an auto-update mechanism. Review the quickstart guide on tag versions to understand the tagging methodology or review the version tables below.
@@ -165,8 +166,8 @@ These are builds with the standard OpenJDK JVM.
 
 | Tag(s) | Major.Minor Release | Current Version |
 | :----- | ------------------- | --------------- |
-| `6`, `6.3` | `6.3.x` | `6.3.0.112` |
-| `6.2` | `6.2.x` | `6.2.14.11` |
+| `6`, `6.4` | `6.4.x` | `6.4.0.53` |
+| `6.3` | `6.3.x` | `6.3.0.112` |
 
 #### OpenJ9
 
@@ -177,8 +178,8 @@ These are builds with [OpenJ9](https://eclipse.dev/openj9/); an alternative to t
 
 | Tag(s) | Major.Minor Release | Current Version |
 | :----- | ------------------- | --------------- |
-| `6-openj9`, `6.3-openj9`, `6.3.0.112-openj9` | `6.3.x` | `6.3.0.112` |
-| `6.2-openj9`, `6.2.14.11-openj9` | `6.2.x` | `6.2.14.11` |
+| `6-openj9`, `6.4-openj9`, `6.4.0.53-openj9` | `6.4.x` | `6.4.0.53` |
+| `6.3-openj9`, `6.3.0.112-openj9` | `6.3.x` | `6.3.0.112` |
 
 ### Explicit Architecture Tags
 
@@ -186,7 +187,7 @@ If for some reason you can't use the multi-arch tags, there are explicitly tagge
 
 ### Explicit Version Tags
 
-If you need a specific version of the controller, starting with 5.13 and 5.14, there are explicitly tagged images with the exact version (i.e. - `6.3.0.112`) in the tag name. Check [Docker Hub](https://hub.docker.com/r/mbentley/omada-controller/tags) for the full list of tags.
+If you need a specific version of the controller, starting with 5.13 and 5.14, there are explicitly tagged images with the exact version (i.e. - `6.4.0.53`) in the tag name. Check [Docker Hub](https://hub.docker.com/r/mbentley/omada-controller/tags) for the full list of tags.
 
 ### Tags for Beta/Testing
 
@@ -205,10 +206,12 @@ These are multi-arch tags. For the full tag listings, see the Docker Hub tags ab
 > [!WARNING]
 > Do **NOT** run the `armv7l` (32 bit) images. Upgrade your operating system to `arm64` (64 bit) unless you accept that you're running an outdated MongoDB, a base operating system with unpatched vulnerabilities, an old version of Java, and a controller that will never be upgraded beyond `5.15.8.2`! See the [Known Issues section](#notes-for-armv7l) for more information.
 
-These images are still published on Docker Hub but are **no longer built or updated**. They will not receive controller updates, base OS fixes, or security patches. **Use with extreme caution as these images are likely to contain unpatched security vulnerabilities!** Upgrade to a [supported version](#multi-arch-tags); upgrading from `6.0` or `6.1` to `6.3` is a standard image update, while `5.x` requires the [v5 to v6 Upgrade Guide](#v5-to-v6-upgrade-guide). See [Archived Tags for v3 and v4](README_v3_and_v4.md#archived-tags) for details on the old, unmaintained image tags.
+These images are still published on Docker Hub but are **no longer built or updated**. They will not receive controller updates, base OS fixes, or security patches. **Use with extreme caution as these images are likely to contain unpatched security vulnerabilities!** Upgrade to a [supported version](#multi-arch-tags); upgrading from `6.0`, `6.1`, or `6.2` to `6.3` is a standard image update but you must run `6.3` before moving to `6.4` (see [6.4 - Upgrade Requirements](#64---upgrade-requirements)), while `5.x` requires the [v5 to v6 Upgrade Guide](#v5-to-v6-upgrade-guide). See [Archived Tags for v3 and v4](README_v3_and_v4.md#archived-tags) for details on the old, unmaintained image tags.
 
 | Tag(s) | Major.Minor Release | Current Version |
 | :----- | ------------------- | --------------- |
+| `6.2` | `6.2.x` | `6.2.14.11` |
+| `6.2-openj9`, `6.2.14.11-openj9` | `6.2.x` | `6.2.14.11` |
 | `6.1` | `6.1.x` | `6.1.0.19` |
 | `6.1-openj9`, `6.1.0.19-openj9` | `6.1.x` | `6.1.0.19` |
 | `6.0` | `6.0.x` | `6.0.0.25` |
@@ -273,12 +276,15 @@ For known problems that can show up after an upgrade, see [Upgrade Issues](#upgr
 
 #### 6.4 - Upgrade Requirements
 
+> [!WARNING]
+> **6.4 is a breaking upgrade and the `6` tag now points to 6.4.** If you use the `6` tag and are not already running 6.3, or you run an external MongoDB 3.x, pin your image to the `6.3` tag until you have met the requirements below. If you are running an external MongoDB 3.x because your CPU does not support AVX or armv8.2-a, see [Running an External MongoDB 3.x](#running-an-external-mongodb-3x).
+
 6.4 changes a few things that impact upgrades:
 
 * **You must upgrade from 6.3** - upgrading directly from 6.2 or older is not supported. Upgrade to the latest 6.3 first and let it fully start before upgrading to 6.4.
 * **Devices with outdated firmware block the upgrade** - once it has fully started, 6.3 writes the number of managed devices running firmware that 6.4 no longer supports to `/opt/tplink/EAPController/data/db/upgrade_precheck.json` (in the data volume, even when using an external MongoDB) and refreshes it every 2 hours. If that count is not `0`, update the firmware of those devices using 6.3 before upgrading.
 * **The upgrade port changed** - the dedicated upgrade port moved from `8043` (shared with the management port) to `8044` and the separate ES series upgrade port (`UPGRADE_ES_HTTPS_PORT`) was merged into it. The upgrade port can no longer share the management port; if you set `UPGRADE_HTTPS_PORT=8043` explicitly (it was in the example compose files), the controller ignores it and uses `8044`. Remove it from your configuration and make sure `8044/tcp` is reachable from your devices. If you customized `UPGRADE_ES_HTTPS_PORT`, 6.4 resets it to `8044` on upgrade; to keep your custom port, set `UPGRADE_HTTPS_PORT` to it along with `WEB_CONFIG_OVERRIDE=true` (see [Using non-default ports](#using-non-default-ports)).
-* **External MongoDB must be 4.0 or newer** - 6.4 supports MongoDB 4.0 to 8.0 (previously 3.0 to 8.0). TP-Link upgraded the MongoDB Java driver bundled with the controller from `4.7.2` to `5.4.0` and the 5.x driver no longer supports MongoDB 3.x. Against a 3.x server, the controller fails to start with an error like `MongoIncompatibleDriverException: ... wire version 6, but this version of the driver requires at least 7` (wire version 7 is MongoDB 4.0). Upgrade your external MongoDB before upgrading to 6.4. The embedded MongoDB in these images is already 8.0.
+* **External MongoDB must be 4.0 or newer** - 6.4 supports MongoDB 4.0 to 8.0 (previously 3.0 to 8.0). TP-Link upgraded the MongoDB Java driver bundled with the controller from `4.7.2` to `5.4.0` and the 5.x driver no longer supports MongoDB 3.x. Against a 3.x server, the controller fails to start with an error like `MongoIncompatibleDriverException: ... wire version 6, but this version of the driver requires at least 7` (wire version 7 is MongoDB 4.0). Upgrade your external MongoDB before upgrading to 6.4. The embedded MongoDB in these images is already 8.0. If your CPU can not run a newer MongoDB, see [Running an External MongoDB 3.x](#running-an-external-mongodb-3x).
 * **`/login` returns a 404** - if you have external monitoring or a custom healthcheck that uses `https://<your-ip-or-hostname>:8043/login`, change it to `https://<your-ip-or-hostname>:8043/api/info`, which works on 6.2 and newer and is what the image's built-in healthcheck and the Helm chart probes now use.
 
 The container mirrors the checks from TP-Link's installer and will refuse to start (without modifying your data) if the first two requirements aren't met; the error message explains what to do. The check relies on the persistent data volume, so it is skipped if `/opt/tplink/EAPController/data` is not persisted (possible when using an external MongoDB). To bypass the check, set `SKIP_6_4_UPGRADE_PRECHECK=true` only if you **REALLY** know what you're doing.
@@ -303,10 +309,10 @@ There are some differences between the build steps for `amd64`, `arm64`, and `ar
   ```bash
   docker build \
     --build-arg BASE=mbentley/ubuntu:24.04 \
-    --build-arg INSTALL_VER="6.3.0.112" \
+    --build-arg INSTALL_VER="6.4.0.53" \
     --build-arg ARCH="amd64" \
     -f Dockerfile \
-    -t mbentley/omada-controller:6.3-amd64 .
+    -t mbentley/omada-controller:6.4-amd64 .
   ```
 
 ### `arm64`
@@ -316,10 +322,10 @@ There are some differences between the build steps for `amd64`, `arm64`, and `ar
   ```bash
   docker build \
     --build-arg BASE=mbentley/ubuntu:24.04 \
-    --build-arg INSTALL_VER="6.3.0.112" \
+    --build-arg INSTALL_VER="6.4.0.53" \
     --build-arg ARCH="arm64" \
     -f Dockerfile \
-    -t mbentley/omada-controller:6.3-arm64 .
+    -t mbentley/omada-controller:6.4-arm64 .
   ```
 
 ### `armv7l`
@@ -361,7 +367,7 @@ docker run -d \
   -e TZ=Etc/UTC \
   -v omada-data:/opt/tplink/EAPController/data \
   -v omada-logs:/opt/tplink/EAPController/logs \
-  mbentley/omada-controller:6.3
+  mbentley/omada-controller:6.4
 ```
 
 ### Using port mapping
@@ -388,7 +394,7 @@ docker run -d \
   -e TZ=Etc/UTC \
   -v omada-data:/opt/tplink/EAPController/data \
   -v omada-logs:/opt/tplink/EAPController/logs \
-  mbentley/omada-controller:6.3
+  mbentley/omada-controller:6.4
 ```
 
 ### Using non-default ports
@@ -571,7 +577,7 @@ MONGOD_EXTRA_ARGS=--wiredTigerCacheSizeGB 0.25
 
 ##### OpenJ9 Image Tags
 
-If memory footprint is a priority, consider using one of the [OpenJ9 image tags](#openj9) (e.g. `6.3-openj9`). Eclipse OpenJ9 is optimized for low memory use and fast startup time. In practice it can reduce the Java process RSS by 30-50% compared to HotSpot at the same `-Xmx` setting due to more aggressive idle GC and shared class caching.
+If memory footprint is a priority, consider using one of the [OpenJ9 image tags](#openj9) (e.g. `6.4-openj9`). Eclipse OpenJ9 is optimized for low memory use and fast startup time. In practice it can reduce the Java process RSS by 30-50% compared to HotSpot at the same `-Xmx` setting due to more aggressive idle GC and shared class caching.
 
 When using an OpenJ9 image you can additionally tune idle behaviour:
 
@@ -587,8 +593,8 @@ OPENJ9_JAVA_OPTIONS=-XX:+IdleTuningGcOnIdle -XX:+IdleTuningCompileAtIdle
 The following environment variables result in approximately 1–1.3 GB RSS in practice, leaving headroom in a 2 GB pod limit:
 
 ```yaml
-# Image tag: mbentley/omada-controller:6.3-openj9
-# (or a pinned version such as 6.3.0.112-openj9)
+# Image tag: mbentley/omada-controller:6.4-openj9
+# (or a pinned version such as 6.4.0.53-openj9)
 
 JAVA_MAX_HEAP_SIZE: "512m"
 JAVA_MIN_HEAP_SIZE: "128m"
@@ -700,3 +706,21 @@ For a clean install where you do not have proper CPU support, you can run MongoD
 When upgrading the controller to v6, you need to upgrade MongoDB from v3 to v8. Details about the migration process can be found in [mongodb_upgrade](./mongodb_upgrade#about-the-upgrade-process) but if you're here, it's probably because one of these two checks for AVX (amd64) or armv8.2-a (arm64) have failed when you attempted to upgrade, meaning that your CPU is not supported. The quick way to get your controller back up and running is to move back to the v5 image as a failed upgrade will not have modified any of your data and you can start your v5 controller container back up and be running just fine.
 
 Longer term, you may want to upgrade to v6 but you still can't just upgrade because you're stuck with a CPU that doesn't have the required capabilities to support a modern MongoDB. This can be achieved by running MongoDB external to the Omada Controller application. If you're ready to try to migrate from the all in one deployment to separate MongoDB and Omada Controller containers, check out the [Migration from All in One](./external_mongodb#migration-from-all-in-one) instructions. As always, make sure that you take a backup before you do anything like this as I am sure you do before all upgrades, right?
+
+> [!WARNING]
+> The [Migration from All in One](./external_mongodb#migration-from-all-in-one) instructions keep your existing MongoDB 3.6 data on an external `mongo:3` container, which limits you to **6.3** as the newest controller version. See [Running an External MongoDB 3.x](#running-an-external-mongodb-3x) below.
+
+#### Running an External MongoDB 3.x
+
+> [!IMPORTANT]
+> **6.3 is the last controller version that works with MongoDB 3.x.** Starting with 6.4, the controller requires MongoDB 4.0 or newer and will fail to start against MongoDB 3.x (see [6.4 - Upgrade Requirements](#64---upgrade-requirements)). If you run an external MongoDB 3.x, use the `6.3` image tag, **not** `6`, which now points to 6.4.
+
+To move to 6.4 or newer, your external MongoDB needs to be 4.0 or newer. Before doing either of the options below, make sure you have run 6.3 and updated any device firmware it reports as unsupported by 6.4 (see [6.4 - Upgrade Requirements](#64---upgrade-requirements)). The newest MongoDB version that will run depends on your CPU:
+
+* **amd64 without AVX** - MongoDB 4.4 (i.e. - `mongo:4.4`) is the newest version that does not require AVX
+* **arm64 without armv8.2-a** - MongoDB 4.4.18 (i.e. - `mongo:4.4.18`) has been reported to be the last version that runs on armv8.0-a; 4.4.19 and newer require armv8.2-a. Raspberry Pi 4 users can also use the community-maintained MongoDB 8.0 image mentioned [above](#your-system-does-not-support-avx-or-armv82-a)
+
+There are two ways to get there:
+
+1. **Backup & restore (recommended)** - take a backup from your 6.3 controller, set up a [fresh install with an external MongoDB](./external_mongodb#mongodb--omada-controller-fresh-install) using one of the MongoDB versions above, and restore your backup.
+1. **Upgrade MongoDB in place** - MongoDB can only be upgraded one major version at a time (3.6 to 4.0 to 4.2 to 4.4), setting the `featureCompatibilityVersion` after each step. See the [MongoDB upgrade documentation](https://www.mongodb.com/docs/v4.4/release-notes/4.4-upgrade-standalone/) for details; this process is outside the scope of this guide.

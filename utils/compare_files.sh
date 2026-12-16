@@ -5,7 +5,7 @@ set -e
 # either side can be any version the URL hook understands (e.g. "6.3", "beta", "beta-6.3.0.36") so two betas
 #   can be compared with: GA_OMADA_VER=beta-6.4.0.30 BETA_OMADA_VER=beta-6.4.0.33 ./compare_files.sh
 # GA_URL/BETA_URL can also be set directly to skip the URL hook lookup entirely
-GA_OMADA_VER="${GA_OMADA_VER:-6.3}"
+GA_OMADA_VER="${GA_OMADA_VER:-6.4}"
 BETA_OMADA_VER="${BETA_OMADA_VER:-beta}"
 GA_URL="${GA_URL:-$(wget -q -O - "https://omada-controller-url.mbentley.net/hooks/omada_ver_to_url?omada-ver=${GA_OMADA_VER}")}"
 BETA_URL="${BETA_URL:-$(wget -q -O - "https://omada-controller-url.mbentley.net/hooks/omada_ver_to_url?omada-ver=${BETA_OMADA_VER}")}"

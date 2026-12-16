@@ -57,7 +57,10 @@ docker run -it --rm \
   mbentley/omada-controller:mongodb-upgrade-3.6-to-8
 ```
 
-Now that the migration is complete, you can update your tag to reflect the `6` (or `6.3`) image tag. Also make sure that you have updated your deployment to also expose port `tcp/29817` as that was added in v6. If you are using bridge networking, also expose port `tcp/8044` as that was added in v6.3 for ES series device upgrades.
+Now that the migration is complete, you can update your tag to the `6.3` image tag. Also make sure that you have updated your deployment to also expose port `tcp/29817` as that was added in v6. If you are using bridge networking, also expose port `tcp/8044` as that was added in v6.3 for ES series device upgrades and is the device firmware upgrade port starting with 6.4.
+
+> [!WARNING]
+> Use the `6.3` tag here, **not** `6`. The `6` tag now points to 6.4, which can only be upgraded to from 6.3; starting a v5 controller's data directly on 6.4 will fail the 6.4 upgrade precheck and the container will refuse to start. Run `6.3` and let it fully start first, then see [6.4 - Upgrade Requirements](../#64---upgrade-requirements) before moving to `6.4` (or `6`).
 
 ### Kubernetes
 
@@ -129,7 +132,7 @@ Now that the migration is complete, you can update your tag to reflect the `6` (
     ```
 
 
-1. Update and apply your k8s deployment manifest with the new v6 image and then manually scale the deployment back up (if required):
+1. Update and apply your k8s deployment manifest with the `6.3` image (see the warning above about the `6` tag) and then manually scale the deployment back up (if required):
 
     ```
     kubectl -n "${OMADA_NS}" scale deployment omada-controller --replicas=1

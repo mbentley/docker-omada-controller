@@ -23,7 +23,7 @@ spec:
       restartPolicy: Always
       containers:
       - name: omada-controller
-        image: "mbentley/omada-controller:6.3"
+        image: "mbentley/omada-controller:6.4"
         imagePullPolicy: IfNotPresent
         ports:
           # Ref: https://support.omadanetworks.com/us/document/13090/
@@ -40,7 +40,7 @@ spec:
             containerPort: 8043
             protocol: TCP
 
-          # Firmware upgrades for ES series devices; added in v6.3.0.36
+          # HTTPS port for device firmware upgrades (6.4+; ES series devices only in 6.3)
           - name: upgrade-eshttps
             containerPort: 8044
             protocol: TCP
