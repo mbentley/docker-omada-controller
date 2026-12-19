@@ -254,7 +254,8 @@ if [ -d /opt/tplink/EAPController/data/html ]
 then
   # create backup
   cd /opt/tplink/EAPController/data
-  tar --sort=name --mtime="@${SOURCE_EPOCH}" -cvf - html | gzip -n > ../data-html.tar.gz
+  # pipefail (in a subshell so it only applies here) so a tar failure fails the build
+  (set -o pipefail; tar --sort=name --mtime="@${SOURCE_EPOCH}" -cvf - html | gzip -n > ../data-html.tar.gz)
 fi
 
 echo "Setting permissions to 777 for the properties directory (required for rootless to function)"
@@ -265,6 +266,15 @@ echo "${OMADA_VER}" > "${OMADA_DIR}/IMAGE_OMADA_VER.txt"
 
 # write the major.minor version for install-deps.sh to select packages
 echo "${OMADA_MAJOR_MINOR_VER}" > /omada-major-minor-ver.txt
+
+# all of /opt is copied into the final image so make sure it only contains the omada controller
+UNEXPECTED="$(find /opt -mindepth 1 -maxdepth 2 ! -path /opt/tplink ! -path "${OMADA_DIR}")"
+if [ -n "${UNEXPECTED}" ]
+then
+  echo "ERROR: unexpected content in /opt (all of /opt is copied into the final image):"
+  echo "${UNEXPECTED}"
+  exit 1
+fi
 
 # set all timestamps to the package timestamp so the result is reproducible (including the parent directories as COPY uses their metadata too)
 find "${OMADA_DIR}" -exec touch -h -d "@${SOURCE_EPOCH}" {} +

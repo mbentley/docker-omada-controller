@@ -159,6 +159,12 @@ echo "PKGS=( ${PKGS[*]} )"
 echo "**** Install Dependencies ****"
 apt-get install --no-install-recommends -y "${PKGS[@]}"
 
+# the bin/mongod symlink (created by install-omada.sh) points to /usr/bin/mongod; make sure it exists
+if [ "${NO_MONGODB}" != "true" ] && [ ! -x /usr/bin/mongod ]
+then
+  die "ERROR: /usr/bin/mongod not found; bin/mongod would be a broken symlink"
+fi
+
 # remove directories that we will not use, if present
 for DIR in /var/lib/mongodb /var/log/mongodb
 do
