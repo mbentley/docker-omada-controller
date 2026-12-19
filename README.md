@@ -300,6 +300,9 @@ There are pre-built [images on Docker Hub](https://hub.docker.com/r/mbentley/oma
 <details>
 <summary>Click to expand docker build instructions</summary>
 
+> [!NOTE]
+> Building requires BuildKit, which is the default builder starting with Docker 23.0 (`docker build` or `docker buildx build`). The legacy builder (`DOCKER_BUILDKIT=0`) is not supported.
+
 There are some differences between the build steps for `amd64`, `arm64`, and `armv7l`. These changes will happen automatically if you use the build-args `INSTALL_VER` and `ARCH`. For possible `INSTALL_VER` values, see [mbentley/docker-omada-controller-url](https://github.com/mbentley/docker-omada-controller-url/blob/master/omada_ver_to_url.sh):
 
 ### `amd64`
