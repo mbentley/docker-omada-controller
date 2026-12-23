@@ -6,6 +6,9 @@ ARG BASE=mbentley/ubuntu:24.04
 # install version (major.minor or full version); OMADA_URL set in install-omada.sh
 ARG INSTALL_VER="6.4.0.53"
 
+# cache scope for the dependencies: INSTALL_VER without the last two numbers (6.4.0.53 -> 6.4, beta-6.4.0.53 -> beta-6.4)
+ARG DEPS_CACHE_SCOPE="${INSTALL_VER%.*.*}"
+
 # download and extract omada controller; the package isn't arch specific so this runs on the build platform
 FROM --platform=$BUILDPLATFORM mbentley/ubuntu:24.04 AS omada
 ARG INSTALL_VER
@@ -23,6 +26,9 @@ ARG NO_MONGODB=false
 
 # optional cache busting build arg (value is not actually used anywhere)
 ARG MONGODB_VER
+
+# keeps the beta and stable builds from sharing cache when they are the same release (value is not actually used anywhere)
+ARG DEPS_CACHE_SCOPE
 
 # install dependencies; packages are selected based on the major.minor version from the omada stage
 RUN --mount=type=bind,source=install-deps.sh,target=/install-deps.sh \
