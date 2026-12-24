@@ -195,8 +195,8 @@ These are multi-arch tags. For the full tag listings, see the Docker Hub tags ab
 
 | Tag(s) | Major.Minor Release | Current Version |
 | :----- | ------------------- | --------------- |
-| `beta`, `beta-6.4`, `beta-6.4.0.53` | `6.4.x` Beta | `6.4.0.53` |
-| `beta-openj9`, `beta-6.4-openj9`, `beta-6.4.0.53-openj9` | `6.4.x` Beta w/OpenJ9 | `6.4.0.53` |
+| `beta`, `beta-6.4`, `beta-6.4.0.55` | `6.4.x` Beta | `6.4.0.55` |
+| `beta-openj9`, `beta-6.4-openj9`, `beta-6.4.0.55-openj9` | `6.4.x` Beta w/OpenJ9 | `6.4.0.55` |
 
 > [!IMPORTANT]
 > Upgrading to 6.4 has additional requirements; see [6.4 - Upgrade Requirements](#64---upgrade-requirements) before upgrading.
