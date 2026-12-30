@@ -14,6 +14,7 @@ The Helm chart releases do not correspond to the controller version so below is 
 
 | Controller Version | Chart Version | Change Notes |
 | ------------------ | ------------- | :------------ |
+| `6.4.0.57`         | `1.9.1`       | Update to version 6.4.0.57 |
 | `6.4.0.53`         | `1.9.0`       | Update to version 6.4.0.53; **breaking**: requires upgrading from 6.3 and an external MongoDB 4.0 or newer - see [6.4 - Upgrade Requirements](https://github.com/mbentley/docker-omada-controller#64---upgrade-requirements) |
 | `6.3.0.112`        | `1.8.0`       | Add optional `config.radius` to expose the built-in RADIUS server's authentication and accounting ports (UDP, disabled by default) |
 | `6.3.0.112`        | `1.7.1`       | Update to version 6.3.0.112 |
