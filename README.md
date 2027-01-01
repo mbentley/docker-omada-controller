@@ -25,7 +25,7 @@ For instructions on running a legacy v3 or v4 controller, see the [README for v3
     * [Container Resource Constraints](#container-resource-constraints)
     * [Controller Backups](#controller-backups)
     * [Controller Upgrades](#controller-upgrades)
-        * [6.4 - Upgrade Requirements](#64---upgrade-requirements)
+        * [6.4+ - Upgrade Requirements](#64---upgrade-requirements)
     * [Preventing Database Corruption](#preventing-database-corruption)
 * [Building Images](#building-images)
     * [`amd64`](#amd64)
@@ -199,7 +199,7 @@ These are multi-arch tags. For the full tag listings, see the Docker Hub tags ab
 | `beta-openj9`, `beta-6.5-openj9`, `beta-6.5.0.7-openj9` | `6.5.x` Beta w/OpenJ9 | `6.5.0.7` |
 
 > [!IMPORTANT]
-> Upgrading to 6.4 has additional requirements; see [6.4 - Upgrade Requirements](#64---upgrade-requirements) before upgrading.
+> Upgrading from 6.3 or older to 6.4 or newer (including the 6.5 beta) has additional requirements; see [6.4+ - Upgrade Requirements](#64---upgrade-requirements) before upgrading.
 
 ## Archived Tags
 
@@ -270,16 +270,16 @@ Before performing any upgrade, I would suggest taking a backup through the contr
 Some upgrades have additional requirements that must be met **before** you upgrade. Check this list before moving to a new major or minor version:
 
 * **v5 to v6** - requires a manual MongoDB upgrade; see the [v5 to v6 Upgrade Guide](#v5-to-v6-upgrade-guide)
-* **6.3 to 6.4** - see [6.4 - Upgrade Requirements](#64---upgrade-requirements) below
+* **6.3 or older to 6.4 or newer** - see [6.4+ - Upgrade Requirements](#64---upgrade-requirements) below
 
 For known problems that can show up after an upgrade, see [Upgrade Issues](#upgrade-issues).
 
-#### 6.4 - Upgrade Requirements
+#### 6.4+ - Upgrade Requirements
 
 > [!WARNING]
 > **6.4 is a breaking upgrade and the `6` tag now points to 6.4.** If you use the `6` tag and are not already running 6.3, or you run an external MongoDB 3.x, pin your image to the `6.3` tag until you have met the requirements below. If you are running an external MongoDB 3.x because your CPU does not support AVX or armv8.2-a, see [Running an External MongoDB 3.x](#running-an-external-mongodb-3x).
 
-6.4 changes a few things that impact upgrades:
+6.4 changes a few things that impact upgrades. These requirements apply when moving from 6.3 or older to any version 6.4 or newer (including 6.5):
 
 * **You must upgrade from 6.3** - upgrading directly from 6.2 or older is not supported. Upgrade to the latest 6.3 first and let it fully start before upgrading to 6.4.
 * **Devices with outdated firmware block the upgrade** - once it has fully started, 6.3 writes the number of managed devices running firmware that 6.4 no longer supports to `/opt/tplink/EAPController/data/db/upgrade_precheck.json` (in the data volume, even when using an external MongoDB) and refreshes it every 2 hours. If that count is not `0`, update the firmware of those devices using 6.3 before upgrading.
